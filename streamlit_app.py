@@ -1,3 +1,3 @@
 import streamlit as st
-st.title("Smoothie App – Verbindungstest")
-st.success("Streamlit funktioniert!")
+from snowflake.snowpark.functions import col
+st.success("Snowpark-Import funktioniert!")
