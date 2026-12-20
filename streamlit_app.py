@@ -1,6 +1,6 @@
 import streamlit as st
 from snowflake.snowpark.functions import col
-
+import requests
 # Connect to Snowflake
 cnx = st.connection("snowflake")
 session = cnx.session()
@@ -33,8 +33,13 @@ ingredients_list = st.multiselect(
 # Submit order
 if ingredients_list:
 
-    ingredients_string = " ".join(ingredients_list)
+    ingredients_string = ''#" ".join(ingredients_list)
 
+    for fruit_chosen in ingredients_list:
+        ingredients_string += fruit_chosen + ''
+        smoothiefroot_response = requests.get("https://my.smoothiefroot.com/api/fruit/watermelon")
+        sf_df=st.dataframe(data=smoothiefroot_response.json(), use_container_width=True)
+    
     if st.button("Submit Order"):
 
         if not name_on_order.strip():
@@ -57,8 +62,5 @@ if ingredients_list:
                 icon="✅"
             )
 
-# New section to display SmoothieFroot nutrition information
-import requests
-smoothiefroot_response = requests.get("https://my.smoothiefroot.com/api/fruit/watermelon")
-#st.text(smoothiefroot_response.json())
-sf_df=st.dataframe(data=smoothiefroot_response.json(), use_container_width=True)
+
+
