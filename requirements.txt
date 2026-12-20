@@ -2,3 +2,4 @@
 snowflake-snowpark-python==1.55.2
 streamlit
 requests
+pandas
