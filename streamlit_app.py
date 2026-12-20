@@ -18,6 +18,9 @@ st.write("The name on your Smoothie will be:", name_on_order)
 # Load fruit options from Snowflake
 my_dataframe = session.table("smoothies.public.fruit_options").select(col('FRUIT_NAME'), col('SEARCH_ON'))
 
+# Convert Snowpark DataFrame to Pandas
+pd_df = my_dataframe.to_pandas()
+
 fruit_options = [
     row["FRUIT_NAME"] for row in my_dataframe.collect()
 ]
