@@ -1,3 +1,7 @@
 import streamlit as st
-from snowflake.snowpark.functions import col
-st.success("Snowpark-Import funktioniert!")
+
+cnx = st.connection("snowflake")
+
+session = cnx.session()
+
+st.success("Snowflake-Verbindung erfolgreich!")
